@@ -11,10 +11,11 @@ COMPOSER="${COMPOSER:-composer}"
 WEB_USER="${WEB_USER:-www}"  # aaPanel = www, most other servers = www-data
 say() { printf '\n\033[1;34m▶ %s\033[0m\n' "$1"; }
 
-say "PHP: $($PHP -r 'echo PHP_VERSION;')"
+say "PHP: $($PHP -r 'echo PHP_VERSION;' 2>/dev/null)"
 $PHP -r 'exit(version_compare(PHP_VERSION, "8.2.0", ">=") ? 0 : 1);' || { echo "MiniPOS needs PHP 8.2 or newer."; exit 1; }
-for ext in pdo_sqlite sqlite3 mbstring fileinfo openssl tokenizer ctype; do
-    $PHP -m | grep -qi "^$ext$" || { echo "Missing PHP extension: $ext (install it in your panel → PHP → Extensions)"; exit 1; }
+MODULES="$($PHP -m 2>/dev/null)"   # read the list once (piping into grep -q could give a false "missing")
+for ext in pdo_sqlite mbstring fileinfo openssl tokenizer ctype; do
+    grep -qix "$ext" <<<"$MODULES" || { echo "Missing PHP extension: $ext (install it in your panel → PHP → Extensions)"; exit 1; }
 done
 
 if [ -d .git ]; then
