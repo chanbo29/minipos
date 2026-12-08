@@ -17,6 +17,10 @@ return Application::configure(basePath: dirname(__DIR__))
             HandleInertiaRequests::class,
         ]);
 
+        // Behind Cloudflare Tunnel / a proxy on this machine: trust its
+        // X-Forwarded-* headers so https and the visitor's real IP are known.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1']);
+
         $middleware->alias([
             'role' => EnsureRole::class,
         ]);

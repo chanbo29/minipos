@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 PHP="${PHP:-php}"            # aaPanel example: PHP=/www/server/php/83/bin/php bash deploy.sh
-COMPOSER="${COMPOSER:-composer}"
+COMPOSER_BIN="${COMPOSER_BIN:-composer}"   # (not "COMPOSER": Composer reads that name itself)
 WEB_USER="${WEB_USER:-www}"  # aaPanel = www, most other servers = www-data
 say() { printf '\n\033[1;34m▶ %s\033[0m\n' "$1"; }
 
@@ -25,7 +25,8 @@ fi
 
 if [ "${SKIP_COMPOSER:-0}" != "1" ]; then
     say "Installing PHP packages (composer)"
-    $PHP "$(command -v $COMPOSER)" install --no-dev --optimize-autoloader --no-interaction
+    export COMPOSER_ALLOW_SUPERUSER=1
+    $PHP "$(command -v $COMPOSER_BIN)" install --no-dev --optimize-autoloader --no-interaction
 fi
 
 FIRST=0

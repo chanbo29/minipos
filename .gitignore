@@ -27,3 +27,6 @@ Thumbs.db
 # MiniPOS: the built frontend (public/build) IS committed so the VPS needs no Node.js.
 # Runtime data stays on each machine (uploads are ignored above):
 /database/*.sqlite*
+
+# Data copy for moving to the VPS (never commit)
+/minipos-data*.zip
